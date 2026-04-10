@@ -1,0 +1,232 @@
+* {
+    /* `otf-font-awesome` is required to be installed for icons */
+    font-family: FontAwesome /*sans-serif, Roboto, Helvetica, Arial*/;
+    font-size: 9px;
+    font-weight: 500;
+    min-height: 0;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+}
+
+@define-color main-bg-cl #004475;
+@define-color sub-bg-cl #04081A;
+
+window#waybar {
+	border: 6px solid @main-bg-cl;
+	border-radius: 6px;
+	box-shadow:inset 0px 0px 0px 1px @sub-bg-cl;
+    background: none;
+    color: #ffffff;
+    transition-property: background-color;
+    transition-duration: .5s;
+}
+
+window#waybar.hidden {
+    opacity: 0.2;
+}
+
+/*
+window#waybar.empty {
+    background-color: transparent;
+}
+window#waybar.solo {
+    background-color: #FFFFFF;
+}
+*/
+
+
+
+button {
+	margin: 0;
+	padding: 0;
+    /* Use box-shadow instead of border so the text isn't offset */
+    /* Avoid rounded borders under each button name */
+    border: none;
+    border-radius: 0;
+}
+
+/* https://github.com/Alexays/Waybar/wiki/FAQ#the-workspace-buttons-have-a-strange-hover-effect */
+button:hover {
+    background: inherit;
+}
+
+/* you can set a style on hover for any module like this */
+#pulseaudio:hover {
+}
+
+#workspaces {
+	padding: 0;
+}
+
+#workspaces.empty {
+	background-color: transparent;
+	padding: 0;
+	margin: 0;
+}
+
+#workspaces button {
+	margin: 0;
+    padding: 0;
+    color: #ffffff;
+}
+
+#workspaces button:hover {
+}
+
+#workspaces button.focused, #workspaces button.active {
+}
+
+#workspaces button.urgent {
+}
+
+
+
+#clock,
+#battery,
+#backlight,
+#network,
+#pulseaudio,
+#wireplumber,
+#tray,
+#taskbar,
+#workspaces,
+#scratchpad {
+	margin: 0;
+    padding: 0 5px;
+}
+
+.modules-left,.modules-center,.modules-right {
+	margin: 0;
+	padding: 0 5px;
+	border: 1px solid @main-bg-cl;
+	border-radius: 6px;
+	box-shadow:inset 0px 0px 0px 6px @sub-bg-cl;
+}
+
+/* If workspaces is the leftmost module, omit left margin */
+.modules-left > widget:first-child > #workspaces {
+    margin-left: 0;
+}
+
+/* If workspaces is the rightmost module, omit right margin */
+.modules-right > widget:last-child > #workspaces {
+    margin-right: 0;
+}
+
+#clock {
+	
+}
+
+#battery {
+	
+}
+
+#battery.charging, #battery.plugged {
+    color: #0FFF50;
+}
+
+@keyframes blink {
+    to {
+        color: #FF0000;
+    }
+}
+
+/* Using steps() instead of linear as a timing function to limit cpu usage */
+#battery.critical:not(.charging) {
+    color: #ffffff;
+    animation-name: blink;
+    animation-duration: 0.5s;
+    animation-timing-function: steps(12);
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+
+
+label:focus {
+    background-color: #000000;
+}
+
+
+
+#backlight {
+}
+
+#network {
+	
+}
+
+#network.disconnected {
+	color: #f53c3c;
+}
+
+#pulseaudio {
+	
+}
+
+#pulseaudio.muted {
+    color: #2a5c45;
+}
+
+#wireplumber {
+}
+
+#wireplumber.muted {
+    color: #f53c3c;
+}
+
+#tray {
+	padding: 0 0 0 4px;
+}
+
+#tray.empty {
+	background-color: transparent;
+	padding: 0;
+	margin: 0;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    background-color: #eb4d4b;
+}
+
+#tray button {
+	margin: 0;
+	padding: 0 1px;
+}
+
+
+#scratchpad {
+}
+
+#scratchpad.empty {
+	background-color: transparent;
+	padding: 0;
+	margin: 0;
+}
+
+#taskbar {
+	padding: 0 2px 0 0;
+}
+
+#taskbar.empty {
+	background-color: transparent;
+	margin: 0;
+	padding: 0;
+}
+
+#taskbar button {
+	margin: 0;
+	padding: 0 1px;
+}
+
+#taskbar button.active {
+	margin: 0;
+	padding: 0 2px;
+	box-shadow:inset 0px 0px 0px 3px @main-bg-cl;
+}
